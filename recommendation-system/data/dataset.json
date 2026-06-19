@@ -1,0 +1,98 @@
+{
+  "users": [
+    {"user_id": "u1", "name": "Alice"},
+    {"user_id": "u2", "name": "Bob"},
+    {"user_id": "u3", "name": "Carol"},
+    {"user_id": "u4", "name": "Dave"},
+    {"user_id": "u5", "name": "Eve"},
+    {"user_id": "u6", "name": "Frank"},
+    {"user_id": "u7", "name": "Grace"}
+  ],
+
+  "movies": [
+    {"item_id": "m1", "title": "Inception", "genre_scifi": 1, "genre_thriller": 1, "genre_action": 0.5, "genre_romance": 0, "director_nolan": 1, "year_recent": 0.8},
+    {"item_id": "m2", "title": "The Dark Knight", "genre_scifi": 0, "genre_thriller": 1, "genre_action": 1, "genre_romance": 0, "director_nolan": 1, "year_recent": 0.7},
+    {"item_id": "m3", "title": "Interstellar", "genre_scifi": 1, "genre_thriller": 0.5, "genre_action": 0.3, "genre_romance": 0.3, "director_nolan": 1, "year_recent": 0.9},
+    {"item_id": "m4", "title": "The Notebook", "genre_scifi": 0, "genre_thriller": 0, "genre_action": 0, "genre_romance": 1, "director_nolan": 0, "year_recent": 0.3},
+    {"item_id": "m5", "title": "Avatar", "genre_scifi": 1, "genre_thriller": 0, "genre_action": 0.8, "genre_romance": 0.4, "director_nolan": 0, "year_recent": 0.6},
+    {"item_id": "m6", "title": "Titanic", "genre_scifi": 0, "genre_thriller": 0.2, "genre_action": 0.3, "genre_romance": 1, "director_nolan": 0, "year_recent": 0.2},
+    {"item_id": "m7", "title": "The Matrix", "genre_scifi": 1, "genre_thriller": 0.5, "genre_action": 1, "genre_romance": 0, "director_nolan": 0, "year_recent": 0.4},
+    {"item_id": "m8", "title": "Pride & Prejudice", "genre_scifi": 0, "genre_thriller": 0, "genre_action": 0, "genre_romance": 1, "director_nolan": 0, "year_recent": 0.5},
+    {"item_id": "m9", "title": "Dune", "genre_scifi": 1, "genre_thriller": 0.3, "genre_action": 0.7, "genre_romance": 0.2, "director_nolan": 0, "year_recent": 1.0},
+    {"item_id": "m10", "title": "Mad Max: Fury Road", "genre_scifi": 0.5, "genre_thriller": 0.5, "genre_action": 1, "genre_romance": 0, "director_nolan": 0, "year_recent": 0.9}
+  ],
+
+  "books": [
+    {"item_id": "b1", "title": "Dune (Novel)", "genre_scifi": 1, "genre_fantasy": 0.3, "genre_mystery": 0, "genre_romance": 0, "classic": 0.7, "length_long": 1},
+    {"item_id": "b2", "title": "1984", "genre_scifi": 1, "genre_fantasy": 0, "genre_mystery": 0.3, "genre_romance": 0, "classic": 1, "length_long": 0.6},
+    {"item_id": "b3", "title": "The Great Gatsby", "genre_scifi": 0, "genre_fantasy": 0, "genre_mystery": 0.3, "genre_romance": 0.7, "classic": 1, "length_long": 0.2},
+    {"item_id": "b4", "title": "Harry Potter", "genre_scifi": 0, "genre_fantasy": 1, "genre_mystery": 0.5, "genre_romance": 0.3, "classic": 0.5, "length_long": 0.8},
+    {"item_id": "b5", "title": "The Hitchhiker's Guide", "genre_scifi": 1, "genre_fantasy": 0.3, "genre_mystery": 0, "genre_romance": 0, "classic": 0.6, "length_long": 0.3},
+    {"item_id": "b6", "title": "Gone Girl", "genre_scifi": 0, "genre_fantasy": 0, "genre_mystery": 1, "genre_romance": 0.4, "classic": 0, "length_long": 0.7},
+    {"item_id": "b7", "title": "The Alchemist", "genre_scifi": 0, "genre_fantasy": 0.5, "genre_mystery": 0, "genre_romance": 0.5, "classic": 0.4, "length_long": 0.2},
+    {"item_id": "b8", "title": "Neuromancer", "genre_scifi": 1, "genre_fantasy": 0, "genre_mystery": 0.3, "genre_romance": 0, "classic": 0.8, "length_long": 0.5}
+  ],
+
+  "products": [
+    {"item_id": "p1", "title": "Mechanical Keyboard", "category_tech": 1, "category_gaming": 0.7, "category_office": 0.8, "price_tier": 0.7, "portable": 0.3},
+    {"item_id": "p2", "title": "Gaming Headset", "category_tech": 1, "category_gaming": 1, "category_office": 0.3, "price_tier": 0.6, "portable": 0.8},
+    {"item_id": "p3", "title": "Standing Desk", "category_tech": 0.3, "category_gaming": 0.4, "category_office": 1, "price_tier": 0.9, "portable": 0},
+    {"item_id": "p4", "title": "Noise-Cancelling Headphones", "category_tech": 1, "category_gaming": 0.3, "category_office": 0.7, "price_tier": 0.8, "portable": 0.9},
+    {"item_id": "p5", "title": "Ergonomic Chair", "category_tech": 0, "category_gaming": 0.5, "category_office": 1, "price_tier": 0.9, "portable": 0},
+    {"item_id": "p6", "title": "USB-C Hub", "category_tech": 1, "category_gaming": 0.2, "category_office": 0.9, "price_tier": 0.4, "portable": 1},
+    {"item_id": "p7", "title": "Webcam 4K", "category_tech": 1, "category_gaming": 0.4, "category_office": 1, "price_tier": 0.6, "portable": 0.5},
+    {"item_id": "p8", "title": "Portable SSD", "category_tech": 1, "category_gaming": 0.6, "category_office": 0.8, "price_tier": 0.5, "portable": 1}
+  ],
+
+  "ratings": [
+    {"user_id": "u1", "item_id": "m1", "rating": 5},
+    {"user_id": "u1", "item_id": "m2", "rating": 4.5},
+    {"user_id": "u1", "item_id": "m3", "rating": 5},
+    {"user_id": "u1", "item_id": "b2", "rating": 4},
+    {"user_id": "u1", "item_id": "b5", "rating": 4.5},
+    {"user_id": "u1", "item_id": "p1", "rating": 4},
+
+    {"user_id": "u2", "item_id": "m1", "rating": 4},
+    {"user_id": "u2", "item_id": "m3", "rating": 4.5},
+    {"user_id": "u2", "item_id": "m7", "rating": 5},
+    {"user_id": "u2", "item_id": "m9", "rating": 4},
+    {"user_id": "u2", "item_id": "b1", "rating": 5},
+    {"user_id": "u2", "item_id": "p2", "rating": 3.5},
+
+    {"user_id": "u3", "item_id": "m4", "rating": 5},
+    {"user_id": "u3", "item_id": "m6", "rating": 4.5},
+    {"user_id": "u3", "item_id": "m8", "rating": 5},
+    {"user_id": "u3", "item_id": "b3", "rating": 4.5},
+    {"user_id": "u3", "item_id": "b7", "rating": 4},
+    {"user_id": "u3", "item_id": "p5", "rating": 4},
+
+    {"user_id": "u4", "item_id": "m2", "rating": 5},
+    {"user_id": "u4", "item_id": "m7", "rating": 4.5},
+    {"user_id": "u4", "item_id": "m10", "rating": 5},
+    {"user_id": "u4", "item_id": "b8", "rating": 4},
+    {"user_id": "u4", "item_id": "p2", "rating": 5},
+    {"user_id": "u4", "item_id": "p1", "rating": 4.5},
+
+    {"user_id": "u5", "item_id": "m1", "rating": 4.5},
+    {"user_id": "u5", "item_id": "m5", "rating": 4},
+    {"user_id": "u5", "item_id": "m9", "rating": 5},
+    {"user_id": "u5", "item_id": "b1", "rating": 4.5},
+    {"user_id": "u5", "item_id": "b4", "rating": 3.5},
+    {"user_id": "u5", "item_id": "p4", "rating": 4},
+
+    {"user_id": "u6", "item_id": "m6", "rating": 3},
+    {"user_id": "u6", "item_id": "m8", "rating": 4},
+    {"user_id": "u6", "item_id": "b3", "rating": 5},
+    {"user_id": "u6", "item_id": "b6", "rating": 4.5},
+    {"user_id": "u6", "item_id": "p3", "rating": 4},
+    {"user_id": "u6", "item_id": "p7", "rating": 3.5},
+
+    {"user_id": "u7", "item_id": "m2", "rating": 4},
+    {"user_id": "u7", "item_id": "m3", "rating": 3.5},
+    {"user_id": "u7", "item_id": "m7", "rating": 4.5},
+    {"user_id": "u7", "item_id": "b2", "rating": 5},
+    {"user_id": "u7", "item_id": "b8", "rating": 4.5},
+    {"user_id": "u7", "item_id": "p6", "rating": 4},
+    {"user_id": "u7", "item_id": "p8", "rating": 4}
+  ]
+}

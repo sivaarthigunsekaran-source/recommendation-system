@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RecoSys — Smart Recommendation Engine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0c10;
+      --surface: #13151c;
+      --surface2: #1c1f2b;
+      --border: #252836;
+      --accent: #7c6af7;
+      --accent2: #f7836a;
+      --accent3: #4ecdc4;
+      --text: #e8eaf0;
+      --text-dim: #7a7f9a;
+      --text-faint: #3d4060;
+      --movie: #7c6af7;
+      --book: #f7836a;
+      --product: #4ecdc4;
+      --star: #f7c06a;
+      --success: #4eca8b;
+      --radius: 12px;
+      --radius-sm: 8px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── Background Decoration ── */
+    body::before {
+      content: '';
+      position: fixed;
+      top: -200px; left: -200px;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(124,106,247,0.08) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    body::after {
+      content: '';
+      position: fixed;
+      bottom: -200px; right: -200px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(247,131,106,0.06) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── Layout ── */
+    .app { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    /* ── Header ── */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 0 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .logo {
+      display: flex; align-items: center; gap: 12px;
+    }
+    .logo-mark {
+      width: 36px; height: 36px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Space Mono', monospace;
+      font-size: 14px; font-weight: 700;
+      color: #fff;
+    }
+    .logo-text {
+      font-family: 'Space Mono', monospace;
+      font-size: 18px; font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.5px;
+    }
+    .logo-text span { color: var(--accent); }
+    .header-stats {
+      display: flex; gap: 24px;
+    }
+    .stat-chip {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      color: var(--text-dim);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 20px;
+    }
+    .stat-chip b { color: var(--text); }
+
+    /* ── Main Grid ── */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 24px;
+      padding: 28px 0;
+    }
+
+    /* ── Panel ── */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .panel-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .panel-header h2 {
+      font-size: 13px; font-weight: 600;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      font-family: 'Space Mono', monospace;
+    }
+    .panel-icon {
+      width: 24px; height: 24px;
+      background: var(--surface2);
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px;
+    }
+    .panel-body { padding: 20px; }
+
+    /* ── Controls ── */
+    label {
+      display: block;
+      font-size: 12px; font-weight: 600;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 8px;
+    }
+    select, input[type=range] {
+      width: 100%;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      padding: 10px 14px;
+      appearance: none;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+    select:focus, select:hover {
+      border-color: var(--accent);
+      outline: none;
+    }
+    .form-group { margin-bottom: 20px; }
+
+    /* ── Method Tabs ── */
+    .method-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .method-btn {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text-dim);
+      font-size: 12px; font-weight: 600;
+      padding: 10px 8px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .method-btn:hover { border-color: var(--accent); color: var(--text); }
+    .method-btn.active {
+      background: rgba(124,106,247,0.15);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* ── Range Slider ── */
+    .range-row { display: flex; align-items: center; gap: 12px; }
+    .range-row input { flex: 1; }
+    .range-val {
+      font-family: 'Space Mono', monospace;
+      font-size: 16px; font-weight: 700;
+      color: var(--accent);
+      min-width: 24px;
+      text-align: right;
+    }
+    input[type=range] {
+      padding: 0;
+      height: 6px;
+      border-radius: 3px;
+      background: var(--border);
+      cursor: pointer;
+    }
+    input[type=range]::-webkit-slider-thumb {
+      appearance: none;
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      background: var(--accent);
+      cursor: pointer;
+    }
+
+    /* ── CTA Button ── */
+    .btn-recommend {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, var(--accent), #9b6af7);
+      border: none;
+      border-radius: var(--radius-sm);
+      color: #fff;
+      font-size: 14px; font-weight: 700;
+      font-family: 'DM Sans', sans-serif;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+      letter-spacing: 0.3px;
+    }
+    .btn-recommend:hover { opacity: 0.9; }
+    .btn-recommend:active { transform: scale(0.98); }
+
+    /* ── User Card ── */
+    .user-card {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      margin-bottom: 20px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .user-avatar {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .user-info { flex: 1; min-width: 0; }
+    .user-name { font-size: 14px; font-weight: 600; }
+    .user-meta { font-size: 12px; color: var(--text-dim); margin-top: 2px; }
+
+    /* ── Ratings List ── */
+    .ratings-list { max-height: 180px; overflow-y: auto; }
+    .rating-row {
+      display: flex; align-items: center;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 8px;
+      font-size: 13px;
+    }
+    .rating-row:last-child { border-bottom: none; }
+    .type-dot {
+      width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+    }
+    .type-dot.movie { background: var(--movie); }
+    .type-dot.book { background: var(--book); }
+    .type-dot.product { background: var(--product); }
+    .rating-title { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .rating-stars {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      color: var(--star);
+    }
+
+    /* ── Results Panel ── */
+    .results-header {
+      display: flex; align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .results-title {
+      font-family: 'Space Mono', monospace;
+      font-size: 13px; color: var(--text-dim);
+      text-transform: uppercase; letter-spacing: 0.8px;
+    }
+    .method-badge {
+      font-size: 11px; font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 20px;
+      text-transform: capitalize;
+    }
+    .method-badge.hybrid { background: rgba(124,106,247,0.15); color: var(--accent); }
+    .method-badge.collaborative { background: rgba(78,205,196,0.15); color: var(--accent3); }
+    .method-badge.content { background: rgba(247,131,106,0.15); color: var(--accent2); }
+    .method-badge.popularity { background: rgba(247,192,106,0.15); color: var(--star); }
+
+    /* ── Rec Cards ── */
+    .recs-grid {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .rec-card {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      display: flex; align-items: center; gap: 16px;
+      transition: border-color 0.2s, transform 0.2s;
+      animation: slideIn 0.3s ease both;
+    }
+    .rec-card:hover { border-color: var(--accent); transform: translateX(3px); }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .rec-rank {
+      font-family: 'Space Mono', monospace;
+      font-size: 22px; font-weight: 700;
+      color: var(--text-faint);
+      min-width: 32px;
+      text-align: right;
+    }
+    .rec-icon {
+      width: 44px; height: 44px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .rec-icon.movie { background: rgba(124,106,247,0.15); }
+    .rec-icon.book { background: rgba(247,131,106,0.15); }
+    .rec-icon.product { background: rgba(78,205,196,0.15); }
+    .rec-info { flex: 1; min-width: 0; }
+    .rec-title { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+    .rec-meta {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 12px; color: var(--text-dim);
+    }
+    .type-tag {
+      padding: 2px 8px; border-radius: 4px;
+      font-size: 11px; font-weight: 600;
+      text-transform: capitalize;
+    }
+    .type-tag.movie { background: rgba(124,106,247,0.15); color: var(--movie); }
+    .type-tag.book { background: rgba(247,131,106,0.15); color: var(--book); }
+    .type-tag.product { background: rgba(78,205,196,0.15); color: var(--product); }
+    .rec-score-bar {
+      width: 80px; flex-shrink: 0;
+    }
+    .score-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px; color: var(--text-dim);
+      display: flex; justify-content: space-between;
+      margin-bottom: 4px;
+    }
+    .score-val { color: var(--accent); }
+    .bar-track {
+      height: 4px; background: var(--border); border-radius: 2px; overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%; border-radius: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      transition: width 0.6s cubic-bezier(0.34,1.56,0.64,1);
+    }
+
+    /* ── Empty / Loading ── */
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--text-dim);
+    }
+    .empty-icon { font-size: 40px; margin-bottom: 12px; }
+    .empty-title { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+    .empty-sub { font-size: 13px; line-height: 1.5; }
+
+    .loading-dots {
+      display: flex; gap: 6px; justify-content: center;
+      padding: 40px;
+    }
+    .loading-dots span {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: bounce 1.2s infinite;
+    }
+    .loading-dots span:nth-child(2) { animation-delay: 0.2s; background: var(--accent2); }
+    .loading-dots span:nth-child(3) { animation-delay: 0.4s; background: var(--accent3); }
+    @keyframes bounce {
+      0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+      40% { transform: scale(1); opacity: 1; }
+    }
+
+    /* ── Scrollbar ── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--surface); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+    /* ── Method Info ── */
+    .method-info {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      margin-top: 16px;
+    }
+    .method-info p { font-size: 12px; color: var(--text-dim); line-height: 1.5; }
+    .method-info strong { color: var(--text); }
+
+    /* ── Divider ── */
+    hr { border: none; border-top: 1px solid var(--border); margin: 16px 0; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="logo">
+        <div class="logo-mark">RS</div>
+        <div class="logo-text">Reco<span>Sys</span></div>
+      </div>
+      <div class="header-stats" id="headerStats">
+        <div class="stat-chip">Loading...</div>
+      </div>
+    </header>
+
+    <div class="main-grid">
+      <!-- LEFT: Controls -->
+      <aside>
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-icon">⚙️</div>
+            <h2>Configuration</h2>
+          </div>
+          <div class="panel-body">
+            <div class="form-group">
+              <label>Select User</label>
+              <select id="userSelect" onchange="onUserChange()">
+                <option value="">— Choose a user —</option>
+              </select>
+            </div>
+
+            <div id="userCard" style="display:none"></div>
+
+            <div class="form-group">
+              <label>Algorithm</label>
+              <div class="method-grid" id="methodGrid">
+                <button class="method-btn active" data-method="hybrid" onclick="selectMethod(this)">🔀 Hybrid</button>
+                <button class="method-btn" data-method="collaborative" onclick="selectMethod(this)">👥 Collaborative</button>
+                <button class="method-btn" data-method="content" onclick="selectMethod(this)">🏷️ Content-Based</button>
+                <button class="method-btn" data-method="popularity" onclick="selectMethod(this)">📈 Popularity</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Results Count</label>
+              <div class="range-row">
+                <input type="range" id="topN" min="1" max="10" value="5" oninput="document.getElementById('topNVal').textContent=this.value">
+                <div class="range-val" id="topNVal">5</div>
+              </div>
+            </div>
+
+            <button class="btn-recommend" onclick="getRecommendations()">
+              ✨ Get Recommendations
+            </button>
+
+            <div id="methodInfo" class="method-info">
+              <p><strong>Hybrid</strong> combines collaborative filtering (similar users) with content-based filtering (item features) for the best results.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- User History -->
+        <div class="panel" id="historyPanel" style="margin-top:16px; display:none">
+          <div class="panel-header">
+            <div class="panel-icon">⭐</div>
+            <h2>User History</h2>
+          </div>
+          <div class="panel-body" style="padding:16px 20px">
+            <div class="ratings-list" id="ratingsList"></div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- RIGHT: Results -->
+      <main>
+        <div class="panel" style="height:100%; min-height:500px">
+          <div class="results-header">
+            <div class="results-title">Recommendations</div>
+            <span class="method-badge hybrid" id="activeBadge">hybrid</span>
+          </div>
+          <div id="resultsBody">
+            <div class="empty-state">
+              <div class="empty-icon">🎯</div>
+              <div class="empty-title">Ready to recommend</div>
+              <div class="empty-sub">Select a user and click<br>"Get Recommendations"</div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const BASE = '';
+    let activeMethod = 'hybrid';
+
+    const METHOD_INFO = {
+      hybrid: '<strong>Hybrid</strong> combines collaborative filtering (similar users) with content-based filtering (item features) for the best results.',
+      collaborative: '<strong>Collaborative Filtering</strong> finds users with similar tastes and recommends items they loved that you haven\'t seen yet.',
+      content: '<strong>Content-Based Filtering</strong> analyzes the features of items you\'ve enjoyed and finds similar ones you might like.',
+      popularity: '<strong>Popularity-Based</strong> recommends the most popular and highest-rated items — great for discovering crowd favorites.'
+    };
+
+    const TYPE_EMOJI = { movie: '🎬', book: '📚', product: '🛍️' };
+
+    async function init() {
+      const [stats, users] = await Promise.all([
+        fetch(`${BASE}/api/stats`).then(r => r.json()),
+        fetch(`${BASE}/api/users`).then(r => r.json()),
+      ]);
+
+      document.getElementById('headerStats').innerHTML = `
+        <div class="stat-chip"><b>${stats.total_users}</b> Users</div>
+        <div class="stat-chip"><b>${stats.total_items}</b> Items</div>
+        <div class="stat-chip"><b>${stats.total_ratings}</b> Ratings</div>
+      `;
+
+      const sel = document.getElementById('userSelect');
+      users.users.forEach(u => {
+        const opt = document.createElement('option');
+        opt.value = u.user_id;
+        opt.textContent = `${u.name} (${u.user_id})`;
+        sel.appendChild(opt);
+      });
+    }
+
+    async function onUserChange() {
+      const uid = document.getElementById('userSelect').value;
+      if (!uid) {
+        document.getElementById('userCard').style.display = 'none';
+        document.getElementById('historyPanel').style.display = 'none';
+        return;
+      }
+
+      const data = await fetch(`${BASE}/api/user-ratings?user_id=${uid}`).then(r => r.json());
+      const name = document.querySelector(`#userSelect option[value="${uid}"]`).textContent.split(' (')[0];
+
+      document.getElementById('userCard').style.display = 'flex';
+      document.getElementById('userCard').innerHTML = `
+        <div class="user-avatar">${name[0]}</div>
+        <div class="user-info">
+          <div class="user-name">${name}</div>
+          <div class="user-meta">${data.ratings.length} ratings · ${uid}</div>
+        </div>
+      `;
+
+      const list = document.getElementById('ratingsList');
+      list.innerHTML = data.ratings
+        .sort((a,b) => b.rating - a.rating)
+        .map(r => `
+          <div class="rating-row">
+            <div class="type-dot ${r.type}"></div>
+            <div class="rating-title">${r.title}</div>
+            <div class="rating-stars">★ ${r.rating}</div>
+          </div>
+        `).join('');
+
+      document.getElementById('historyPanel').style.display = 'block';
+    }
+
+    function selectMethod(btn) {
+      document.querySelectorAll('.method-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeMethod = btn.dataset.method;
+      document.getElementById('methodInfo').querySelector('p').innerHTML = METHOD_INFO[activeMethod];
+      document.getElementById('activeBadge').className = `method-badge ${activeMethod}`;
+      document.getElementById('activeBadge').textContent = activeMethod;
+    }
+
+    async function getRecommendations() {
+      const uid = document.getElementById('userSelect').value;
+      const topN = document.getElementById('topN').value;
+
+      if (!uid) {
+        alert('Please select a user first!');
+        return;
+      }
+
+      document.getElementById('resultsBody').innerHTML = `
+        <div class="loading-dots"><span></span><span></span><span></span></div>
+      `;
+
+      const data = await fetch(`${BASE}/api/recommend?user_id=${uid}&method=${activeMethod}&top_n=${topN}`)
+        .then(r => r.json());
+
+      if (!data.recommendations || data.recommendations.length === 0) {
+        document.getElementById('resultsBody').innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon">😕</div>
+            <div class="empty-title">No recommendations found</div>
+            <div class="empty-sub">Try a different algorithm or user</div>
+          </div>
+        `;
+        return;
+      }
+
+      const maxScore = Math.max(...data.recommendations.map(r => r.score));
+
+      document.getElementById('resultsBody').innerHTML = `
+        <div class="recs-grid">
+          ${data.recommendations.map((rec, i) => `
+            <div class="rec-card" style="animation-delay:${i * 0.06}s">
+              <div class="rec-rank">${String(i+1).padStart(2,'0')}</div>
+              <div class="rec-icon ${rec.type}">${TYPE_EMOJI[rec.type] || '📦'}</div>
+              <div class="rec-info">
+                <div class="rec-title">${rec.title}</div>
+                <div class="rec-meta">
+                  <span class="type-tag ${rec.type}">${rec.type}</span>
+                  ${rec.cf_score !== undefined ? `<span>CF: ${rec.cf_score}</span>` : ''}
+                  ${rec.cbf_score !== undefined ? `<span>CBF: ${rec.cbf_score}</span>` : ''}
+                </div>
+              </div>
+              <div class="rec-score-bar">
+                <div class="score-label">
+                  <span>Score</span>
+                  <span class="score-val">${rec.score}</span>
+                </div>
+                <div class="bar-track">
+                  <div class="bar-fill" style="width:${(rec.score/maxScore*100).toFixed(1)}%"></div>
+                </div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    init();
+  </script>
+</body>
+</html>
